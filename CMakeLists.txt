@@ -7,7 +7,7 @@ qt_standard_project_setup()
 
 qt_add_executable(CoilWhineBeGone
     WIN32
-    src/resources.rc
+    src/resources.qrc
     src/main.cpp
     src/mainwindow.cpp
     src/mainwindow.h

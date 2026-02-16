@@ -13,7 +13,12 @@
 #include <QSystemTrayIcon>
 #include <QTimer>
 
+#ifdef Q_OS_WIN
 #include <Windows.h>
+#else
+#include <cerrno>
+#include <sys/resource.h>
+#endif
 
 #include "settingsmanager.h"
 
@@ -78,7 +83,13 @@ MainWindow::MainWindow(QWidget* parent)
     }
 
     // Set the current process's priority to Low
+#ifdef Q_OS_WIN
     SetPriorityClass(GetCurrentProcess(), IDLE_PRIORITY_CLASS);
+#else
+    if (setpriority(PRIO_PROCESS, 0, 19)) {
+        qWarning() << "Failed to set low process priority, errno" << errno;
+    }
+#endif
 
     // Create tray icon if system tray is available
     if (m_trayAvailable) {

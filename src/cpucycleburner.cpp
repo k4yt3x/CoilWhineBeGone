@@ -1,6 +1,6 @@
 #include "cpucycleburner.h"
 
-#include <process.h>
+#include <chrono>
 #include <signal.h>
 
 #include <QDebug>

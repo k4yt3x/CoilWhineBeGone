@@ -16,8 +16,8 @@
 #ifdef Q_OS_WIN
 #include <Windows.h>
 #else
+#include <sched.h>
 #include <cerrno>
-#include <sys/resource.h>
 #endif
 
 #include "settingsmanager.h"
@@ -86,8 +86,9 @@ MainWindow::MainWindow(QWidget* parent)
 #ifdef Q_OS_WIN
     SetPriorityClass(GetCurrentProcess(), IDLE_PRIORITY_CLASS);
 #else
-    if (setpriority(PRIO_PROCESS, 0, 19)) {
-        qWarning() << "Failed to set low process priority, errno" << errno;
+    struct sched_param param = {};
+    if (sched_setscheduler(0, SCHED_IDLE, &param) == -1) {
+        qWarning() << "Failed to set SCHED_IDLE scheduling policy, errno" << errno;
     }
 #endif
 

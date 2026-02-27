@@ -18,7 +18,6 @@ qt_add_executable(CoilWhineBeGone
     src/settingsmanager.cpp
 )
 
-
 target_compile_options(CoilWhineBeGone PRIVATE
     $<$<CONFIG:Release>:-Os>
 )
